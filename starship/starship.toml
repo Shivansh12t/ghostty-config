@@ -1,0 +1,111 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+command_timeout = 1000
+
+format = """
+[](#58a6ff)\
+$directory\
+[](fg:#58a6ff bg:#3fb950)\
+$git_branch\
+$git_status\
+[](fg:#3fb950 bg:#161b22)\
+$python\
+$java\
+$cmd_duration\
+[](fg:#161b22)\
+$line_break\
+$character"""
+
+right_format = """$time"""
+
+[directory]
+home_symbol = "\uf015 sh"
+style = "bg:#58a6ff fg:#0d1117"
+format = "[ $path ]($style)"
+truncation_length = 4
+truncate_to_repo = true
+read_only = " \uf023"
+read_only_style = "bg:#58a6ff fg:#f85149"
+
+[git_branch]
+symbol = "\uf126 "
+style = "bg:#3fb950 fg:#0d1117"
+format = "[ $symbol$branch ]($style)"
+
+[git_status]
+style = "bg:#3fb950 fg:#0d1117"
+format = "[$all_status$ahead_behind ]($style)"
+conflicted = "\uf071 "
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "\uf187 ${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+[cmd_duration]
+min_time = 4000
+style = "bg:#161b22 fg:#d29922"
+format = "[ \uf253 $duration ]($style)"
+
+[line_break]
+disabled = false
+
+[character]
+success_symbol = "[❯](bold #3fb950)"
+error_symbol = "[❯](bold #f85149)"
+vimcmd_symbol = "[❮](bold #58a6ff)"
+
+[username]
+disabled = true
+
+[hostname]
+disabled = true
+
+[shlvl]
+disabled = true
+
+[nodejs]
+disabled = true
+
+[python]
+disabled = false
+format = "[ \ue73c $virtualenv ]($style)"
+style = "bg:#161b22 fg:#d29922"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+detect_env_vars = ["VIRTUAL_ENV"]
+
+[rust]
+disabled = true
+
+[golang]
+disabled = true
+
+[java]
+disabled = false
+format = "[ \ue738 ${version}]($style)"
+style = "bg:#161b22 fg:#d29922"
+
+[docker_context]
+disabled = true
+
+[package]
+disabled = true
+
+[battery]
+disabled = true
+
+[time]
+disabled = false
+time_format = "%R"
+style = "fg:#8b949e"
+format = "[ \uf017 $time ]($style)"
+
+[jobs]
+disabled = true

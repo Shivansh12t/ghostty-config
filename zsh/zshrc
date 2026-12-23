@@ -1,0 +1,38 @@
+# Shared zsh setup. Sourced from ~/.zshrc by install.sh.
+export PATH="$HOME/.local/bin:$PATH"
+
+# History: macOS keeps only 1000 lines by default
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=100000
+SAVEHIST=100000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE
+
+# Tab completion
+autoload -Uz compinit && compinit -i
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# Python
+if command -v pyenv >/dev/null; then
+  export PYENV_ROOT="$HOME/.pyenv"
+  export PATH="$PYENV_ROOT/bin:$PATH"
+  eval "$(pyenv init -)"
+fi
+
+# Java: set JAVA_HOME only if a JDK is installed and nothing else set it
+if [[ -z "$JAVA_HOME" ]] && _jh=$(/usr/libexec/java_home 2>/dev/null); then
+  export JAVA_HOME="$_jh"
+fi
+unset _jh
+
+# Ctrl-R history search, Ctrl-T file picker
+command -v fzf >/dev/null && source <(fzf --zsh)
+
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# Grey inline suggestions (right arrow accepts). Highlighting must stay last.
+if command -v brew >/dev/null; then
+  _bp=$(brew --prefix)
+  [[ -r $_bp/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source $_bp/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+  [[ -r $_bp/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source $_bp/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  unset _bp
+fi
